@@ -1,0 +1,35 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Link {
+  id          Int      @id @default(autoincrement())
+  code        String   @unique
+  url         String
+  title       String  @db.VarChar(100)
+  clicks      Int      @default(0)
+  createdAt   DateTime @default(now())
+  lastClicked DateTime?
+  click       Click[]
+}
+
+model Click {
+  id          Int      @id @default(autoincrement())
+  link        Link     @relation(fields: [linkId], references: [id], onDelete: Cascade)
+  linkId      Int
+  createdAt   DateTime @default(now())
+  deviceType  String?  @db.VarChar(16)
+  browserUsed String?  @db.VarChar(64)
+  os          String?  @db.VarChar(64)
+}
