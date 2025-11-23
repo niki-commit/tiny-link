@@ -15,7 +15,7 @@ export async function GET(request, { params }) {
   try {
     link = await prisma.link.findUnique({ where: { code } });
     if (!link) {
-      return new NextResponse("Not Found", { status: 404 });
+      return new NextResponse("URL Not Found", { status: 404 });
     }
   } catch (err) {
     return new NextResponse(JSON.stringify({ error: err.message }), {

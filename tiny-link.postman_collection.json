@@ -1,0 +1,103 @@
+{
+	"info": {
+		"_postman_id": "2da04512-232b-4cce-807e-588b9e71421e",
+		"name": "tiny-link",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47069931",
+		"_collection_link": "https://technical-engineer-49268861-1153613.postman.co/workspace/Ravuri-Nikhil's-Workspace~3ef2200c-1e15-4a71-8d79-8ee548eb994a/collection/47069931-2da04512-232b-4cce-807e-588b9e71421e?action=share&source=collection_link&creator=47069931"
+	},
+	"item": [
+		{
+			"name": "List all links",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{Domain}}/api/links",
+					"host": [
+						"{{Domain}}"
+					],
+					"path": [
+						"api",
+						"links"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create link",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\": \"Nikhil github link\",\r\n    \"url\": \"http://github.com/\",\r\n    \"customCode\": \"Naukri\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{Domain}}/api/links",
+					"host": [
+						"{{Domain}}"
+					],
+					"path": [
+						"api",
+						"links"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Stats for one code",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{Domain}}/api/links/RNikhil",
+					"host": [
+						"{{Domain}}"
+					],
+					"path": [
+						"api",
+						"links",
+						"RNikhil"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete link",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{Domain}}/api/links/iaYPzh86",
+					"host": [
+						"{{Domain}}"
+					],
+					"path": [
+						"api",
+						"links",
+						"iaYPzh86"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
